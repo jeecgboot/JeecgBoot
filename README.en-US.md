@@ -19,6 +19,9 @@ Current version: 3.9.6 (2026-11-05)
 [![](https://img.shields.io/badge/Free%20%26%20Open%20Source-Commercial%20Use%20OK-success.svg)](https://github.com/jeecgboot/JeecgBoot/blob/master/LICENSE)
 [![Skills](https://img.shields.io/badge/AI%20Skills-Natural%20Language%20Coding-ff4d4f.svg)](https://jeecg.com/skills)
 
+> [!TIP]
+> **🚀 New: [Prompt2App](https://prompt2app.dev/?utm_source=github_jeecgboot&utm_medium=readme) — describe an app in one sentence, and AI builds the whole thing for you.** No coding needed, generated online and ready to use. [Try it free →](https://prompt2app.dev/?utm_source=github_jeecgboot&utm_medium=readme)
+
 
 > **JeecgBoot is a free and open-source AI low-code platform (Apache-2.0, free for personal and commercial use), and the open-source foundation for building complex business systems in the AI era.**
 > Enterprise-grade capabilities such as permissions, multi-tenancy, data permissions, workflow, reports, dashboards and AI knowledge bases are built in and proven across countless projects. AI only needs to configure or generate the *business-specific* part through Skills — one sentence gets you a business system that runs, stays maintainable and remains fully extensible.

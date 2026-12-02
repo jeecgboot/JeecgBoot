@@ -15,6 +15,9 @@ JeecgBoot 免费开源的 AI 低代码平台
 [![](https://img.shields.io/badge/开源免费-可商用-success.svg)](https://github.com/jeecgboot/JeecgBoot/blob/master/LICENSE)
 [![Skills](https://img.shields.io/badge/AI%20Skills-自然语言编程-ff4d4f.svg)](https://jeecg.com/skills)
 
+> [!TIP]
+> **🚀 新品推荐：[Prompt2App](https://prompt2app.dev/?utm_source=github_jeecgboot&utm_medium=readme) —— 说一句话，AI 帮你生成完整应用。** 不用写代码，在线生成、即刻可用，[立即免费体验 →](https://prompt2app.dev/?utm_source=github_jeecgboot&utm_medium=readme)
+
 > **JeecgBoot 是一款免费开源的 AI 低代码平台（Apache-2.0 协议，个人和企业均可免费商用），也是 AI 时代构建复杂业务系统的开源基座。**
 > 权限、多租户、数据权限、工作流、报表、大屏、AI 知识库等企业级通用能力已经内置并经过大量项目验证；AI 只需要通过 Skills 配置或生成「业务差异部分」，一句话就能得到一个可运行、可维护、可二次开发的业务系统。
 
