@@ -224,6 +224,7 @@
       "value": "MINIMAX",
       "sort": 60,
       "LLM": [
+        {"label": "MiniMax-M4", "value": "MiniMax-M4","descr": "支持百万 token 上下文，可处理文本和图像输入。","type": "text,image"},
         {"label": "MiniMax-M2.7", "value": "MiniMax-M2.7","descr": "MiniMax最新文本模型，支持204.8K上下文，适合复杂任务、代码生成和Agent工作流。","type": "text"},
         {"label": "MiniMax-M2.7-highspeed", "value": "MiniMax-M2.7-highspeed","descr": "MiniMax M2.7高速版本，模型效果不变，适合低延迟和高并发场景。","type": "text"},
         {"label": "MiniMax-M2.5", "value": "MiniMax-M2.5","descr": "兼顾性能与性价比的文本模型，适合编程、工具调用、搜索和办公场景。","type": "text"},
