@@ -124,6 +124,21 @@ public class SysTenantPackServiceImpl extends ServiceImpl<SysTenantPackMapper, S
 
     @Override
     public void editPackPermission(SysTenantPack sysTenantPack) {
+        // 授权抽屉只提交 id 和 permissionIds，不能用这个不完整的对象更新套餐资料。
+        boolean permissionsOnly = sysTenantPack.getPermissionIds() != null
+                && sysTenantPack.getPackName() == null && sysTenantPack.getPackType() == null
+                && sysTenantPack.getPackCode() == null && sysTenantPack.getTenantId() == null
+                && sysTenantPack.getStatus() == null && sysTenantPack.getRemarks() == null
+                && sysTenantPack.getIzSysn() == null;
+        if (permissionsOnly) {
+            SysTenantPack stored = sysTenantPackMapper.selectById(sysTenantPack.getId());
+            if (stored == null) {
+                throw new JeecgBootBizTipException("租户套餐不存在");
+            }
+            // 默认套餐仍需按原有编码同步关联套餐的菜单。
+            sysTenantPack.setPackType(stored.getPackType());
+            sysTenantPack.setPackCode(stored.getPackCode());
+        }
         //数据库汇总的id
         List<String> oldPermissionIds = sysPackPermissionMapper.getPermissionsByPackId(sysTenantPack.getId());
         //前台传过来的需要修改的id
@@ -169,6 +184,9 @@ public class SysTenantPackServiceImpl extends ServiceImpl<SysTenantPackMapper, S
                     }
                 }
             }
+        }
+        if (permissionsOnly) {
+            return;
         }
         sysTenantPackMapper.updateById(sysTenantPack);
         //如果是默认套餐包，则更新和当前匹配默认套餐包匹配的数据
