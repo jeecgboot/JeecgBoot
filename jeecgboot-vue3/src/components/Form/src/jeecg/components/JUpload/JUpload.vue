@@ -118,6 +118,12 @@
 
     bind.name = 'file';
     bind.listType = isImageMode.value ? 'picture-card' : 'text';
+    if (!isImageMode.value) {
+      // 文件列表使用 Upload 自带的下载操作，图片卡片仍由 UploadItemActions 处理。
+      const showUploadList = bind.showUploadList ?? bind['show-upload-list'];
+      delete bind['show-upload-list'];
+      bind.showUploadList = showUploadList === false ? false : { showDownloadIcon: props.download, ...showUploadList };
+    }
     bind.class = [bind.class, { 'upload-disabled': props.disabled }];
     bind.data = { biz: props.bizPath, ...bind.data };
     // 代码逻辑说明: 自定义beforeUpload return false，并不能中断上传过程
@@ -419,7 +425,7 @@
     &-container {
       position: relative;
 
-      .upload-disabled {
+      .upload-disabled.ant-upload-picture-card-wrapper {
         .ant-upload-list-item {
           .anticon-close {
             display: none;
@@ -459,11 +465,15 @@
         }
         /* update-end-author:taoyan date:2022-5-24 for:VUEN-1093详情界面 图片下载按钮显示不全*/
       }
+      .ant-upload-wrapper .ant-upload-list-text .ant-upload-list-item .ant-upload-list-item-actions .ant-upload-list-item-action {
+        opacity: 1;
+      }
+
       .ant-upload-text-icon {
         color: @primary-color;
       }
       // update-begin--author:liaozhiyang---date:20260826---for:【LHZP-73】上传图片操作按钮优化
-      .ant-upload-list-item {
+      .ant-upload-list-picture-card .ant-upload-list-item {
         &:not(.has-upload-mover-actions) {
           .ant-upload-list-item-actions {
             grid-template-rows: 20px;
