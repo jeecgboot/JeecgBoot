@@ -118,6 +118,12 @@
 
     bind.name = 'file';
     bind.listType = isImageMode.value ? 'picture-card' : 'text';
+    // 代码逻辑说明: [issues/9937]普通文件列表没有下载按钮；用 Upload 自带的下载操作补充，由 download 属性控制，图片卡片仍由 UploadItemActions 处理
+    if (!isImageMode.value) {
+      const showUploadList = bind.showUploadList ?? bind['show-upload-list'];
+      delete bind['show-upload-list'];
+      bind.showUploadList = showUploadList === false ? false : { showDownloadIcon: props.download, ...showUploadList };
+    }
     bind.class = [bind.class, { 'upload-disabled': props.disabled }];
     bind.data = { biz: props.bizPath, ...bind.data };
     // 代码逻辑说明: 自定义beforeUpload return false，并不能中断上传过程
@@ -419,7 +425,8 @@
     &-container {
       position: relative;
 
-      .upload-disabled {
+      // 代码逻辑说明: [issues/9937]禁用态的白色图标样式只作用于图片卡片，避免普通文件列表白底白图标不可见
+      .upload-disabled.ant-upload-picture-card-wrapper {
         .ant-upload-list-item {
           .anticon-close {
             display: none;
@@ -459,11 +466,16 @@
         }
         /* update-end-author:taoyan date:2022-5-24 for:VUEN-1093详情界面 图片下载按钮显示不全*/
       }
+      // 代码逻辑说明: [issues/9937]普通文件列表的下载/删除按钮始终显示（antd 默认仅悬停时显示），图标沿用默认颜色保证白底可见
+      .ant-upload-wrapper .ant-upload-list-text .ant-upload-list-item .ant-upload-list-item-actions .ant-upload-list-item-action {
+        opacity: 1;
+      }
       .ant-upload-text-icon {
         color: @primary-color;
       }
       // update-begin--author:liaozhiyang---date:20260826---for:【LHZP-73】上传图片操作按钮优化
-      .ant-upload-list-item {
+      // 代码逻辑说明: [issues/9937]网格布局和白色图标限定到图片卡片，普通文件列表沿用 Upload 默认样式
+      .ant-upload-list-picture-card .ant-upload-list-item {
         &:not(.has-upload-mover-actions) {
           .ant-upload-list-item-actions {
             grid-template-rows: 20px;
