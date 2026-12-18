@@ -40,9 +40,8 @@ public class PmsUtil {
         name += DateUtils.yyyymmddhhmmss.get().format(d) + Math.round(Math.random() * 10000);
         String saveFilePath = saveFullDir + name + ".txt";
 
-        try {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(saveFilePath))) {
             //封装目的地
-            BufferedWriter bw = new BufferedWriter(new FileWriter(saveFilePath));
             //遍历集合
             for (String s : msg) {
                 //写数据
@@ -57,7 +56,6 @@ public class PmsUtil {
             }
             //释放资源
             bw.flush();
-            bw.close();
         } catch (Exception e) {
             log.info("excel导入生成错误日志文件异常:" + e.getMessage());
         }
