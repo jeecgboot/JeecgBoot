@@ -36,13 +36,12 @@ public class CasServiceUtil {
      * 验证ST
      */
     public static String getStValidate(String url, String st, String service){
-		try {
-			url = url+"?service="+service+"&ticket="+st;
-			CloseableHttpClient httpclient = createHttpClientWithNoSsl();
+		url = url+"?service="+service+"&ticket="+st;
+		try (CloseableHttpClient httpclient = createHttpClientWithNoSsl()) {
 			HttpGet httpget = new HttpGet(url);
 			HttpResponse response = httpclient.execute(httpget);
 	        String res = readResponse(response);
-	        return res == null ? null : (res == "" ? null : res);
+	        return res == null ? null : (res.isEmpty() ? null : res);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -58,11 +57,12 @@ public class CasServiceUtil {
      * @throws IOException
      */
     private static String readResponse(HttpResponse response) throws IOException {
-        BufferedReader in = new BufferedReader(new InputStreamReader(response.getEntity().getContent()));
         String result = new String();
-        String line;
-        while ((line = in.readLine()) != null) {
-            result += line;
+        try (BufferedReader in = new BufferedReader(new InputStreamReader(response.getEntity().getContent()))) {
+            String line;
+            while ((line = in.readLine()) != null) {
+                result += line;
+            }
         }
         return result;
     }
@@ -105,3 +105,4 @@ public class CasServiceUtil {
     }
 
 }
+
