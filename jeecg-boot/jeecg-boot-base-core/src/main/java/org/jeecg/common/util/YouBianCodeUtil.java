@@ -80,7 +80,7 @@ public class YouBianCodeUtil {
 	 * @return
 	 */
 	public static synchronized String getSubYouBianCode(String parentCode,String localCode) {
-		if(localCode!=null && localCode!=""){
+		if(localCode!=null && !localCode.isEmpty()){
 
 //			return parentCode + getNextYouBianCode(localCode);
 			return getNextYouBianCode(localCode);
