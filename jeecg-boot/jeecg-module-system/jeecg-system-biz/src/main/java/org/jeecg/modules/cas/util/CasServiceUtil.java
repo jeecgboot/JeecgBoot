@@ -42,7 +42,7 @@ public class CasServiceUtil {
 			HttpGet httpget = new HttpGet(url);
 			HttpResponse response = httpclient.execute(httpget);
 	        String res = readResponse(response);
-	        return res == null ? null : (res == "" ? null : res);
+	        return res == null ? null : (res.isEmpty() ? null : res);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
