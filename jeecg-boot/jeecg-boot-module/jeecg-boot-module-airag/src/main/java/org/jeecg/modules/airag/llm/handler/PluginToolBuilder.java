@@ -513,7 +513,7 @@ public class PluginToolBuilder {
      */
     private static HttpMethod parseHttpMethod(String method) {
         try {
-            return HttpMethod.valueOf(method.toUpperCase());
+            return HttpMethod.valueOf(method.toUpperCase(Locale.ROOT));
         } catch (IllegalArgumentException e) {
             log.warn("无效的HTTP方法: {}，使用默认GET", method);
             return HttpMethod.GET;
