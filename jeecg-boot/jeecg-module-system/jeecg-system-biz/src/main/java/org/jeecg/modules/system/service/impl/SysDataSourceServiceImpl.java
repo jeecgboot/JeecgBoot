@@ -11,6 +11,7 @@ import org.jeecg.common.api.vo.Result;
 import org.jeecg.common.exception.JeecgBootException;
 import org.jeecg.common.util.ImportExcelUtil;
 import org.jeecg.common.util.dynamic.db.DataSourceCachePool;
+import org.jeecg.common.util.security.JdbcSecurityUtil;
 import org.jeecg.modules.system.entity.SysDataSource;
 import org.jeecg.modules.system.mapper.SysDataSourceMapper;
 import org.jeecg.modules.system.service.ISysDataSourceService;
@@ -116,6 +117,9 @@ public class SysDataSourceServiceImpl extends ServiceImpl<SysDataSourceMapper, S
                     errorMessages.add("第" + (i + 1) + "行：数据源编码[" + dataSource.getCode() + "]已存在，忽略导入。");
                     continue;
                 }
+                // #9947 导入入口同样需要执行 JDBC URL / 驱动安全校验，避免绕过新增、编辑接口的校验
+                JdbcSecurityUtil.validate(dataSource.getDbUrl());
+                JdbcSecurityUtil.validateDriver(dataSource.getDbDriver());
                 if (!save(dataSource)) {
                     throw new JeecgBootException("数据保存失败");
                 }
@@ -135,6 +139,9 @@ public class SysDataSourceServiceImpl extends ServiceImpl<SysDataSourceMapper, S
      * @param dbPassword    未加密的密码
      */
     private void addDynamicDataSource(SysDataSource sysDataSource, String dbPassword) {
+        // #9947 真正创建连接池前再校验一次，兜底 ensureRegistered 等懒注册入口
+        JdbcSecurityUtil.validate(sysDataSource.getDbUrl());
+        JdbcSecurityUtil.validateDriver(sysDataSource.getDbDriver());
         DataSourceProperty dataSourceProperty = new DataSourceProperty();
         dataSourceProperty.setUrl(sysDataSource.getDbUrl());
         dataSourceProperty.setPassword(dbPassword);
