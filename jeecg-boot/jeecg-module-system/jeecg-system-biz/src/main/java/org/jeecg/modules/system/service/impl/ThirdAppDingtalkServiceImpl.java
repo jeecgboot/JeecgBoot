@@ -24,7 +24,7 @@ import com.jeecg.dingtalk.api.user.JdtUserAPI;
 import com.jeecg.dingtalk.api.user.body.GetUserListBody;
 import com.jeecg.dingtalk.api.user.vo.User;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.jeecg.common.api.dto.message.MessageDTO;
 import org.jeecg.common.config.TenantContext;
 import org.jeecg.common.constant.CommonConstant;

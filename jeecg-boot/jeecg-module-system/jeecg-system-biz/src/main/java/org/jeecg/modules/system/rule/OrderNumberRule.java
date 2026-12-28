@@ -1,8 +1,8 @@
 package org.jeecg.modules.system.rule;
 
 import com.alibaba.fastjson.JSONObject;
-import org.apache.commons.lang.StringUtils;
-import org.apache.commons.lang.math.RandomUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.RandomUtils;
 import org.jeecg.common.handler.IFillRuleHandler;
 
 import java.text.SimpleDateFormat;
@@ -23,7 +23,7 @@ public class OrderNumberRule implements IFillRuleHandler {
             if (obj != null) prefix = obj.toString();
         }
         SimpleDateFormat format = new SimpleDateFormat("yyyyMMddHHmmss");
-        int random = RandomUtils.nextInt(90) + 10;
+        int random = RandomUtils.nextInt(0, 90) + 10;
         String value = prefix + format.format(new Date()) + random;
         // 根据formData的值的不同，生成不同的订单号
         String name = formData.getString("name");

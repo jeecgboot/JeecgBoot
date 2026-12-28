@@ -3,7 +3,7 @@ package org.jeecg.modules.system.controller;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.jeecg.common.api.vo.Result;
 import org.jeecg.modules.system.model.DuplicateCheckVo;
 import org.jeecg.modules.system.service.ISysDictService;
