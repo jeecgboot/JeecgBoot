@@ -50,7 +50,8 @@
 		<postgresql.version>42.2.25</postgresql.version>
 		<ojdbc11.version>21.9.0.0</ojdbc11.version>
 		<sqljdbc4.version>12.6.1.jre8</sqljdbc4.version>
-		<mysql-connector-java.version>8.0.27</mysql-connector-java.version>
+		<!-- 覆盖 Spring Boot 管理的 MySQL 驱动版本（默认 9.x 不再支持 MySQL 5.7，这里固定在 8.0.33：修复 CVE-2023-21971 且兼容 5.7） -->
+		<mysql.version>8.0.33</mysql.version>
         <hutool.version>5.8.25</hutool.version>
 		<!-- 国产数据库驱动 -->
 		<kingbase8.version>9.0.0</kingbase8.version>
