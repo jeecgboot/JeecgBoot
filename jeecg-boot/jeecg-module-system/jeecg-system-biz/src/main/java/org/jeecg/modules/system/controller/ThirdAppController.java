@@ -602,12 +602,19 @@ public class ThirdAppController {
     @DeleteMapping("/deleteThirdAccount")
     public Result<String> deleteThirdAccountById(@RequestBody SysThirdAccount sysThirdAccount){
         LoginUser sysUser = (LoginUser) SecurityUtils.getSubject().getPrincipal();
-        if(!sysUser.getId().equals(sysThirdAccount.getSysUserId())){
-            return Result.error("无权修改他人信息");
-        }
         SysThirdAccount thirdAccount = sysThirdAccountService.getById(sysThirdAccount.getId());
         if(null == thirdAccount){
-            return Result.error("未找到改第三方账户信息");
+            return Result.error("未找到该第三方账户信息");
+        }
+        // 必须校验数据库记录的归属：请求体里的 sysUserId 由调用方控制，不能作为鉴权依据（#9950）
+        if(!sysUser.getId().equals(thirdAccount.getSysUserId())){
+            // 非本人解绑只允许第三方配置管理员（“企业微信绑定管理”页面由管理员替其他用户解绑），
+            // 复用第三方配置管理的对象级权限判断（admin / 租户管理员 / 配置权限码 / 本租户组织账户管理员）
+            try {
+                assertThirdConfigManager(thirdAccount.getTenantId(), "system:third:config:edit");
+            } catch (JeecgBootBizTipException e) {
+                return Result.error("无权修改他人信息");
+            }
         }
         sysThirdAccountService.removeById(thirdAccount.getId());
         return Result.ok("解绑成功");
