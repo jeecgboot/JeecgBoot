@@ -992,7 +992,11 @@ public class QueryGenerator {
 		String sqlAnd = " and ";
 		for (String c : ruleMap.keySet()) {
 			if(oConvertUtils.isNotEmpty(c) && c.startsWith(SQL_RULES_COLUMN)){
-				sb.append(sqlAnd+getSqlRuleValue(ruleMap.get(c).getRuleValue()));
+				// update-begin---author:wangentong50-cmyk ---date:2027-01-01  for：【#9951】installAuthJdbc 自定义权限规则未做 SQL 注入过滤-----------
+				String sqlRule = getSqlRuleValue(ruleMap.get(c).getRuleValue());
+				SqlInjectionUtil.filterContent(sqlRule, null);
+				sb.append(sqlAnd+sqlRule);
+				// update-end-----author:wangentong50-cmyk ---date:2027-01-01  for：【#9951】installAuthJdbc 自定义权限规则未做 SQL 注入过滤-----------
 			}
 		}
 		String name, column;
@@ -1014,6 +1018,14 @@ public class QueryGenerator {
 				// 代码逻辑说明: [TV360X-539]数据权限，配置日期等于条件时后端报转换错误------------
 				if(isString || Date.class.equals(propType)) {
 					value = converRuleValue(dataRule.getRuleValue());
+					// update-begin---author:wangentong50-cmyk ---date:2027-01-01  for：【#9951】installAuthJdbc 字段规则值未做 SQL 注入过滤-----------
+					// 规则值直接拼入 WHERE 子句（非参数绑定），须与 installAuthMplus 一致做注入过滤；
+					// 同时转义单引号，防止值逃逸出字符串字面量
+					if (value != null) {
+						SqlInjectionUtil.filterContent((String) value, null);
+						value = ((String) value).replace("'", "''");
+					}
+					// update-end-----author:wangentong50-cmyk ---date:2027-01-01  for：【#9951】installAuthJdbc 字段规则值未做 SQL 注入过滤-----------
 				}else {
 					value = NumberUtils.parseNumber(dataRule.getRuleValue(),propType);
 				}
